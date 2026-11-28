@@ -1,417 +1,496 @@
 <!DOCTYPE HTML>
-<!--
-	Solid State by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
+<html lang="en">
 	<head>
-		<title>Elements - Solid State by HTML5 UP</title>
+		<title>Cannon Shooter | Arcade Challenge</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Meet Cannon Shooter, a Python and Pygame arcade challenge. Move your cannon, hit three bouncing targets, and score 100 points to win." />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			body.game-page {
+				background: #091626 !important;
+				background-image: none !important;
+			}
+
+			.game-page #page-wrapper {
+				background: #091626;
+				overflow: hidden;
+			}
+
+			.game-page #header {
+				background: rgba(9, 22, 38, 0.94);
+				border-bottom: 1px solid rgba(172, 206, 229, 0.12);
+			}
+
+			.game-page #header h1 a,
+			.game-page #menu h2 {
+				color: #f4f8fc;
+			}
+
+			.game-page #wrapper > header {
+				position: relative;
+				overflow: hidden;
+				padding: 8em 0 5em;
+				background:
+					radial-gradient(ellipse at 75% 15%, rgba(80, 175, 229, 0.22), transparent 38%),
+					linear-gradient(145deg, #10243a, #123654 60%, #175169);
+			}
+
+			.game-page #wrapper > header:before {
+				background-image: linear-gradient(rgba(185, 225, 242, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(185, 225, 242, 0.05) 1px, transparent 1px);
+				background-size: 42px 42px;
+				opacity: 0.55;
+			}
+
+			.game-page #wrapper > header .inner {
+				position: relative;
+				z-index: 1;
+				width: min(100% - 3em, 68em);
+				padding: 0;
+			}
+
+			.game-page .eyebrow {
+				margin: 0 0 1em;
+				color: #a5e8d0;
+				font-size: 0.72em;
+				font-weight: 700;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+			}
+
+			.game-page #wrapper > header h2 {
+				margin-bottom: 0.3em;
+				color: #fff;
+				font-size: clamp(2.6em, 7vw, 5em);
+				letter-spacing: -0.055em;
+				line-height: 1;
+			}
+
+			.game-page #wrapper > header p {
+				max-width: 34em;
+				color: #d3e2ed;
+				font-size: 1.05em;
+			}
+
+			.game-page .arena {
+				position: relative;
+				height: clamp(190px, 32vw, 290px);
+				margin: 3em 0 0;
+				overflow: hidden;
+				border: 1px solid rgba(255, 255, 255, 0.3);
+				border-radius: 16px;
+				background:
+					radial-gradient(ellipse at 18% 20%, rgba(255, 255, 255, 0.26) 0 1px, transparent 2px),
+					radial-gradient(ellipse at 78% 36%, rgba(255, 255, 255, 0.24) 0 1px, transparent 2px),
+					linear-gradient(180deg, #79b9e8 0%, #b4ddf0 100%);
+				background-size: 55px 55px, 73px 73px, auto;
+				box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+			}
+
+			.game-page .arena:before {
+				position: absolute;
+				right: -4%;
+				bottom: 14%;
+				left: -4%;
+				height: 32%;
+				border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+				background: #80bd78;
+				content: "";
+			}
+
+			.game-page .arena:after {
+				position: absolute;
+				right: 0;
+				bottom: 0;
+				left: 0;
+				height: 13%;
+				background: #578e59;
+				content: "";
+			}
+
+			.game-page .target {
+				position: absolute;
+				z-index: 1;
+				width: clamp(25px, 5vw, 42px);
+				aspect-ratio: 1;
+				border: 5px solid rgba(255, 255, 255, 0.82);
+				border-radius: 50%;
+				background: #ed5b58;
+				box-shadow: 0 5px 12px rgba(65, 47, 53, 0.24), inset 0 -5px 0 rgba(150, 34, 41, 0.24);
+			}
+
+			.game-page .target-one { top: 24%; left: 18%; }
+			.game-page .target-two { top: 43%; left: 53%; }
+			.game-page .target-three { top: 17%; right: 12%; }
+
+			.game-page .arena-score {
+				position: absolute;
+				z-index: 2;
+				top: 1em;
+				left: 1em;
+				padding: 0.48em 0.8em;
+				border: 1px solid rgba(255, 255, 255, 0.4);
+				border-radius: 8px;
+				background: rgba(15, 41, 57, 0.68);
+				color: #fff;
+				font-size: 0.8em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+			}
+
+			.game-page .cannon {
+				position: absolute;
+				z-index: 2;
+				bottom: 12%;
+				left: 50%;
+				width: 54px;
+				height: 37px;
+				transform: translateX(-50%);
+				border: 4px solid #f1c879;
+				border-radius: 10px 10px 5px 5px;
+				background: #263d52;
+				box-shadow: 0 5px 0 rgba(22, 46, 58, 0.22);
+			}
+
+			.game-page .cannon:before {
+				position: absolute;
+				bottom: 17px;
+				left: 50%;
+				width: 21px;
+				height: 42px;
+				transform: translateX(-50%);
+				border: 5px solid #f1c879;
+				border-radius: 9px 9px 3px 3px;
+				background: #263d52;
+				content: "";
+			}
+
+			.game-page .playfield-caption {
+				position: absolute;
+				z-index: 2;
+				right: 1.2em;
+				bottom: 1.1em;
+				margin: 0;
+				color: #f5fff7;
+				font-size: 0.7em;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-shadow: 0 1px 5px rgba(24, 55, 45, 0.65);
+				text-transform: uppercase;
+			}
+
+			.game-page .wrapper {
+				background: #091626;
+			}
+
+			.game-page .game-content {
+				width: min(100% - 3em, 68em);
+				padding-top: 4em;
+				padding-bottom: 5em;
+			}
+
+			.game-page .game-content > section {
+				margin-bottom: 4em;
+			}
+
+			.game-page .game-content h3.major,
+			.game-page #footer h2.major {
+				color: #f5f8fc;
+			}
+
+			.game-page .game-content h3.major:after,
+			.game-page #footer h2.major:after {
+				border-bottom-color: #53c5a1;
+			}
+
+			.game-page .game-content p,
+			.game-page .game-content li,
+			.game-page #footer p {
+				color: #b8c7d5;
+			}
+
+			.game-page .intro {
+				max-width: 48em;
+			}
+
+			.game-page .intro strong {
+				color: #f5f8fc;
+			}
+
+			.game-page .stat-grid,
+			.game-page .feature-grid,
+			.game-page .control-grid {
+				display: grid;
+				gap: 1em;
+			}
+
+			.game-page .stat-grid {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				margin-top: 2em;
+			}
+
+			.game-page .stat-card,
+			.game-page .feature-card,
+			.game-page .control-card {
+				border: 1px solid rgba(171, 201, 222, 0.13);
+				border-radius: 12px;
+				background: #101f31;
+			}
+
+			.game-page .stat-card {
+				padding: 1.35em;
+			}
+
+			.game-page .stat-card strong {
+				display: block;
+				color: #f1c879;
+				font-size: 1.8em;
+				font-weight: 700;
+				line-height: 1.2;
+			}
+
+			.game-page .stat-card span {
+				color: #aab9c8;
+				font-size: 0.72em;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.game-page .feature-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				margin-top: 1.5em;
+			}
+
+			.game-page .feature-card {
+				padding: 1.6em;
+			}
+
+			.game-page .feature-card .icon {
+				display: inline-flex;
+				width: 2.5em;
+				height: 2.5em;
+				align-items: center;
+				justify-content: center;
+				margin-bottom: 1em;
+				border-radius: 9px;
+				background: rgba(83, 197, 161, 0.13);
+				color: #77dfb9;
+				font-size: 1.1em;
+			}
+
+			.game-page .feature-card h4 {
+				margin: 0 0 0.6em;
+				color: #f5f8fc;
+				font-size: 1em;
+			}
+
+			.game-page .feature-card p {
+				margin: 0;
+				font-size: 0.85em;
+			}
+
+			.game-page .control-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				max-width: 38em;
+				margin-top: 1.5em;
+			}
+
+			.game-page .control-card {
+				display: flex;
+				align-items: center;
+				gap: 1em;
+				padding: 1em 1.2em;
+			}
+
+			.game-page kbd {
+				min-width: 3.2em;
+				padding: 0.45em 0.7em;
+				border: 1px solid rgba(255, 255, 255, 0.16);
+				border-radius: 7px;
+				background: #1b2d42;
+				color: #fff;
+				font-family: inherit;
+				font-size: 0.78em;
+				font-weight: 700;
+				text-align: center;
+			}
+
+			.game-page .control-card span {
+				color: #c3d0dc;
+				font-size: 0.85em;
+			}
+
+			.game-page .launch-panel {
+				padding: 1.5em;
+				border: 1px solid rgba(83, 197, 161, 0.22);
+				border-radius: 12px;
+				background: linear-gradient(135deg, rgba(83, 197, 161, 0.08), rgba(16, 31, 49, 0.8));
+			}
+
+			.game-page .launch-panel p:last-child {
+				margin-bottom: 0;
+			}
+
+			.game-page .launch-panel code {
+				padding: 0.25em 0.55em;
+				border-radius: 5px;
+				background: rgba(5, 14, 24, 0.75);
+				color: #a5e8d0;
+				white-space: normal;
+			}
+
+			.game-page #footer {
+				border-top: 1px solid rgba(171, 201, 222, 0.12);
+				background: #0c1929;
+			}
+
+			.game-page .copyright {
+				color: #8293a5;
+			}
+
+			@media screen and (max-width: 736px) {
+				.game-page #wrapper > header {
+					padding: 7em 0 3em;
+				}
+
+				.game-page .stat-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.game-page .feature-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media screen and (max-width: 480px) {
+				.game-page .control-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.game-page .game-content {
+					width: min(100% - 2em, 68em);
+				}
+
+				.game-page #wrapper > header .inner {
+					width: min(100% - 2em, 68em);
+				}
+			}
+		</style>
 	</head>
-	<body class="is-preload">
+	<body class="is-preload game-page">
+		<div id="page-wrapper">
+			<header id="header">
+				<h1><a href="index.html">CANNON / RANGE</a></h1>
+				<nav><a href="#menu">Menu</a></nav>
+			</header>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+			<nav id="menu">
+				<div class="inner">
+					<h2>Game guide</h2>
+					<ul class="links">
+						<li><a href="#overview">Overview</a></li>
+						<li><a href="#how-to-play">How to play</a></li>
+						<li><a href="#launch">Run the game</a></li>
+						<li><a href="index.html">Back to home</a></li>
+					</ul>
+					<a href="#" class="close">Close</a>
+				</div>
+			</nav>
 
-				<!-- Header -->
-					<header id="header">
-						<h1><a href="index.html">Solid State</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
-
-				<!-- Menu -->
-					<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-								<li><a href="index.html">Home</a></li>
-								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
-								<li><a href="#">Log In</a></li>
-								<li><a href="#">Sign Up</a></li>
-							</ul>
-							<a href="#" class="close">Close</a>
+			<section id="wrapper">
+				<header>
+					<div class="inner">
+						<p class="eyebrow">A Python + Pygame arcade game</p>
+						<h2>Cannon<br />Shooter</h2>
+						<p>Line up your shots, lead the moving targets, and rack up 100 points. Three targets. One cannon. How sharp is your aim?</p>
+						<div class="arena" role="img" aria-label="Illustration of the game: three red targets above a cannon on a grassy field">
+							<span class="arena-score">SCORE &nbsp; 00</span>
+							<span class="target target-one"></span>
+							<span class="target target-two"></span>
+							<span class="target target-three"></span>
+							<span class="cannon"></span>
+							<p class="playfield-caption">Ready, aim, fire</p>
 						</div>
-					</nav>
+					</div>
+				</header>
 
-				<!-- Wrapper -->
-					<section id="wrapper">
-						<header>
-							<div class="inner">
-								<h2>Elements</h2>
-								<p>Phasellus non pulvinar erat. Fusce tincidunt nisl eget ipsum.</p>
+				<div class="wrapper">
+					<div class="inner game-content">
+						<section id="overview">
+							<h3 class="major">The challenge</h3>
+							<p class="intro"><strong>Cannon Shooter</strong> is a quick-to-learn arcade game built with Python and Pygame. Move your cannon along the ground and fire cannonballs at three targets that bounce across the screen. Every hit adds 10 points and sends that target to a new position. Reach 100 points to win.</p>
+							<div class="stat-grid" aria-label="Game facts">
+								<div class="stat-card"><strong>3</strong><span>moving targets</span></div>
+								<div class="stat-card"><strong>+10</strong><span>points per hit</span></div>
+								<div class="stat-card"><strong>100</strong><span>points to win</span></div>
+								<div class="stat-card"><strong>60</strong><span>frames per second</span></div>
 							</div>
-						</header>
+						</section>
 
-						<!-- Content -->
-							<div class="wrapper">
-								<div class="inner">
-
-									<section>
-										<h3 class="major">Text</h3>
-										<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-										This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-										This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-										<h4>Blockquote</h4>
-										<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-										<h4>Preformatted</h4>
-										<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-  print 'Iteration ' + i;
-  deck.shuffle();
-  i++;
-}
-
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-									</section>
-
-									<section>
-										<h3 class="major">Lists</h3>
-										<div class="row">
-											<div class="col-6 col-12-medium">
-												<h4>Unordered</h4>
-												<ul>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Sagittis adipiscing.</li>
-													<li>Felis enim feugiat.</li>
-												</ul>
-												<h4>Alternate</h4>
-												<ul class="alt">
-													<li>Dolor pulvinar etiam.</li>
-													<li>Sagittis adipiscing.</li>
-													<li>Felis enim feugiat.</li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-medium">
-												<h4>Ordered</h4>
-												<ol>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Etiam vel felis viverra.</li>
-													<li>Felis enim feugiat.</li>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Etiam vel felis lorem.</li>
-													<li>Felis enim et feugiat.</li>
-												</ol>
-												<h4>Icons</h4>
-												<ul class="icons">
-													<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-													<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-													<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-													<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-												</ul>
-											</div>
-										</div>
-										<h4>Actions</h4>
-										<div class="row">
-											<div class="col-6 col-12-medium">
-												<ul class="actions">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-												</ul>
-												<ul class="actions small">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-												</ul>
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-												</ul>
-												<ul class="actions stacked small">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-medium">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary fit">Default</a></li>
-													<li><a href="#" class="button fit">Default</a></li>
-												</ul>
-												<ul class="actions stacked small">
-													<li><a href="#" class="button primary small fit">Small</a></li>
-													<li><a href="#" class="button small fit">Small</a></li>
-												</ul>
-											</div>
-										</div>
-										<h4>Pagination</h4>
-										<ul class="pagination">
-											<li><span class="button small disabled">Prev</span></li>
-											<li><a href="#" class="page active">1</a></li>
-											<li><a href="#" class="page">2</a></li>
-											<li><a href="#" class="page">3</a></li>
-											<li><span>&hellip;</span></li>
-											<li><a href="#" class="page">8</a></li>
-											<li><a href="#" class="page">9</a></li>
-											<li><a href="#" class="page">10</a></li>
-											<li><a href="#" class="button small">Next</a></li>
-										</ul>
-									</section>
-
-									<section>
-										<h3 class="major">Table</h3>
-										<h4>Default</h4>
-										<div class="table-wrapper">
-											<table>
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-
-										<h4>Alternate</h4>
-										<div class="table-wrapper">
-											<table class="alt">
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-									</section>
-
-									<section>
-										<h3 class="major">Buttons</h3>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Primary</a></li>
-											<li><a href="#" class="button">Default</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button large">Large</a></li>
-											<li><a href="#" class="button small">Small</a></li>
-										</ul>
-										<ul class="actions fit">
-											<li><a href="#" class="button fit">Fit</a></li>
-											<li><a href="#" class="button primary fit">Fit</a></li>
-											<li><a href="#" class="button fit">Fit</a></li>
-										</ul>
-										<ul class="actions fit small">
-											<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-											<li><a href="#" class="button fit small">Fit + Small</a></li>
-											<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-										</ul>
-										<ul class="actions">
-											<li><span class="button primary disabled">Disabled</span></li>
-											<li><span class="button disabled">Disabled</span></li>
-										</ul>
-									</section>
-
-									<section>
-										<h3 class="major">Form</h3>
-										<form method="post" action="#">
-											<div class="row gtr-uniform">
-												<div class="col-6 col-12-xsmall">
-													<label for="demo-name">Name</label>
-													<input type="text" name="demo-name" id="demo-name" value="" />
-												</div>
-												<div class="col-6 col-12-xsmall">
-													<label for="demo-email">Email</label>
-													<input type="email" name="demo-email" id="demo-email" value="" />
-												</div>
-												<div class="col-12">
-													<label for="demo-category">Category</label>
-													<select name="demo-category" id="demo-category">
-														<option value="">-</option>
-														<option value="1">Manufacturing</option>
-														<option value="1">Shipping</option>
-														<option value="1">Administration</option>
-														<option value="1">Human Resources</option>
-													</select>
-												</div>
-												<div class="col-4 col-12-small">
-													<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-													<label for="demo-priority-low">Low Priority</label>
-												</div>
-												<div class="col-4 col-12-small">
-													<input type="radio" id="demo-priority-normal" name="demo-priority">
-													<label for="demo-priority-normal">Normal Priority</label>
-												</div>
-												<div class="col-4 col-12-small">
-													<input type="radio" id="demo-priority-high" name="demo-priority">
-													<label for="demo-priority-high">High Priority</label>
-												</div>
-												<div class="col-6 col-12-small">
-													<input type="checkbox" id="demo-copy" name="demo-copy">
-													<label for="demo-copy">Email me a copy</label>
-												</div>
-												<div class="col-6 col-12-small">
-													<input type="checkbox" id="demo-human" name="demo-human" checked>
-													<label for="demo-human">Not a robot</label>
-												</div>
-												<div class="col-12">
-													<label for="demo-message">Message</label>
-													<textarea name="demo-message" id="demo-message" rows="6"></textarea>
-												</div>
-												<div class="col-12">
-													<ul class="actions">
-														<li><input type="submit" value="Send Message" class="primary" /></li>
-														<li><input type="reset" value="Reset" /></li>
-													</ul>
-												</div>
-											</div>
-										</form>
-									</section>
-
-									<section>
-										<h3 class="major">Image</h3>
-										<h4>Fit</h4>
-										<div class="box alt">
-											<div class="row gtr-uniform">
-												<div class="col-12"><span class="image fit"><img src="images/pic08.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic05.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic06.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic07.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic07.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic05.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic06.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic06.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic07.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic05.jpg" alt="" /></span></div>
-											</div>
-										</div>
-										<h4>Left &amp; Right</h4>
-										<p><span class="image left"><img src="images/pic01.jpg" alt="" /></span>Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo, tempus sed finibus eget, fringilla quis risus. Maecenas et lorem quis sem varius sagittis et a est. Maecenas iaculis iaculis sem. Donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien. Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo, tempus sed finibus eget, fringilla quis risus. Maecenas et lorem quis sem varius sagittis et a est. Maecenas iaculis iaculis sem. Donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien.</p>
-										<p><span class="image right"><img src="images/pic02.jpg" alt="" /></span>Vestibulum ultrices risus velit, sit amet blandit massa auctor sit amet. Sed eu lectus sem. Phasellus in odio at ipsum porttitor mollis id vel diam. Praesent sit amet posuere risus, eu faucibus lectus. Vivamus ex ligula, tempus pulvinar ipsum in, auctor porta quam. Proin nec dui cursus, posuere dui eget interdum. Fusce lectus magna, sagittis at facilisis vitae, pellentesque at etiam. Quisque posuere leo quis sem commodo, vel scelerisque nisi scelerisque. Suspendisse id quam vel tortor tincidunt suscipit. Nullam auctor orci eu dolor consectetur, interdum ullamcorper ante tincidunt. Mauris felis nec felis elementum varius. Nam sapien ante, varius in pulvinar vitae, rhoncus id massa. Donec varius ex in mauris ornare, eget euismod urna egestas. Etiam lacinia tempor ipsum, sodales porttitor justo. Aliquam dolor quam, semper in tortor eu, volutpat efficitur quam. Fusce nec fermentum nisl. Aenean erat diam, tempus aliquet erat. Etiam iaculis nulla ipsum, et pharetra libero rhoncus ut. Phasellus rutrum cursus velit, eget condimentum nunc blandit vel. In at pulvinar lectus. Morbi diam ante, vulputate et imperdiet eget, fermentum non dolor. Ut eleifend sagittis tincidunt. Sed viverra commodo mi, ac rhoncus justo. Duis neque ligula, elementum ut enim vel, posuere finibus justo. Vivamus facilisis maximus nibh quis pulvinar. Quisque hendrerit in ipsum id tellus facilisis fermentum. Proin mauris dui.</p>
-									</section>
-
-								</div>
+						<section>
+							<h3 class="major">Built for arcade action</h3>
+							<div class="feature-grid">
+								<article class="feature-card">
+									<span class="icon solid fa-bullseye" aria-hidden="true"></span>
+									<h4>Targets on the move</h4>
+									<p>Three red targets drift from side to side. A hit makes a target respawn at a different height and position.</p>
+								</article>
+								<article class="feature-card">
+									<span class="icon solid fa-crosshairs" aria-hidden="true"></span>
+									<h4>Lead your shots</h4>
+									<p>Cannonballs travel straight up the screen. Time each shot to meet a moving target in its path.</p>
+								</article>
+								<article class="feature-card">
+									<span class="icon solid fa-trophy" aria-hidden="true"></span>
+									<h4>Chase the high score</h4>
+									<p>Each hit earns 10 points. Make it to 100 and the win screen appears—then press R for another round.</p>
+								</article>
 							</div>
+						</section>
 
-					</section>
+						<section id="how-to-play">
+							<h3 class="major">How to play</h3>
+							<p>Use the keyboard to steer your cannon and fire. Keep your eyes on the targets and aim ahead of their movement.</p>
+							<div class="control-grid">
+								<div class="control-card"><kbd>←</kbd><span>Move the cannon left</span></div>
+								<div class="control-card"><kbd>→</kbd><span>Move the cannon right</span></div>
+								<div class="control-card"><kbd>SPACE</kbd><span>Fire a cannonball</span></div>
+								<div class="control-card"><kbd>R</kbd><span>Play again after a win</span></div>
+							</div>
+						</section>
 
-				<!-- Footer -->
-					<section id="footer">
-						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="email" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="4"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-							<ul class="contact">
-								<li class="icon solid fa-home">
-									Untitled Inc<br />
-									1234 Somewhere Road Suite #2894<br />
-									Nashville, TN 00000-0000
-								</li>
-								<li class="icon solid fa-phone">(000) 000-0000</li>
-								<li class="icon solid fa-envelope"><a href="#">information@untitled.tld</a></li>
-								<li class="icon brands fa-twitter"><a href="#">twitter.com/untitled-tld</a></li>
-								<li class="icon brands fa-facebook-f"><a href="#">facebook.com/untitled-tld</a></li>
-								<li class="icon brands fa-instagram"><a href="#">instagram.com/untitled-tld</a></li>
-							</ul>
-							<ul class="copyright">
-								<li>&copy; Untitled Inc. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
+						<section id="launch">
+							<h3 class="major">Ready to play?</h3>
+							<div class="launch-panel">
+								<p>Install Python 3.11, then install Pygame from a terminal:</p>
+								<p><code>py -3.11 -m pip install pygame</code></p>
+								<p>Save the game script and launch it with:</p>
+								<p><code>py -3.11 "version 2 game advanced programming.py"</code></p>
+								<p>The game opens in an 800 × 600 window. Use the arrow keys to move and the space bar to shoot.</p>
+							</div>
+						</section>
+					</div>
+				</div>
+			</section>
 
-			</div>
+			<footer id="footer">
+				<div class="inner">
+					<h2 class="major">Made with Python + Pygame</h2>
+					<p>A small arcade project about movement, timing, and getting that next hit.</p>
+					<ul class="copyright">
+						<li>&copy; Cannon Shooter</li>
+						<li>Built for the love of making games</li>
+					</ul>
+				</div>
+			</footer>
+		</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
 	</body>
 </html>

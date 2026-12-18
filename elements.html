@@ -4,8 +4,9 @@
 		<title>Cannon Shooter | Arcade Challenge</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Meet Cannon Shooter, a Python and Pygame arcade challenge. Move your cannon, hit three bouncing targets, and score 100 points to win." />
+		<meta name="description" content="Learn how to play Cannon Shooter: move your cannon, hit three bouncing targets, and score 100 points to win." />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<style>
 			body.game-page {
@@ -378,7 +379,7 @@
 			}
 		</style>
 	</head>
-	<body class="is-preload game-page">
+	<body class="is-preload game-theme game-page">
 		<div id="page-wrapper">
 			<header id="header">
 				<h1><a href="index.html">CANNON / RANGE</a></h1>
@@ -391,8 +392,9 @@
 					<ul class="links">
 						<li><a href="#overview">Overview</a></li>
 						<li><a href="#how-to-play">How to play</a></li>
-						<li><a href="#launch">Run the game</a></li>
-						<li><a href="index.html">Back to home</a></li>
+						<li><a href="#launch">Play in browser</a></li>
+						<li><a href="index.html">Play Cannon Shooter</a></li>
+						<li><a href="generic.html">About the game</a></li>
 					</ul>
 					<a href="#" class="close">Close</a>
 				</div>
@@ -401,7 +403,7 @@
 			<section id="wrapper">
 				<header>
 					<div class="inner">
-						<p class="eyebrow">A Python + Pygame arcade game</p>
+						<p class="eyebrow">A browser arcade game inspired by Python + Pygame</p>
 						<h2>Cannon<br />Shooter</h2>
 						<p>Line up your shots, lead the moving targets, and rack up 100 points. Three targets. One cannon. How sharp is your aim?</p>
 						<div class="arena" role="img" aria-label="Illustration of the game: three red targets above a cannon on a grassy field">
@@ -412,6 +414,7 @@
 							<span class="cannon"></span>
 							<p class="playfield-caption">Ready, aim, fire</p>
 						</div>
+						<p><a href="index.html#game" class="button primary">Play the browser game</a></p>
 					</div>
 				</header>
 
@@ -419,7 +422,7 @@
 					<div class="inner game-content">
 						<section id="overview">
 							<h3 class="major">The challenge</h3>
-							<p class="intro"><strong>Cannon Shooter</strong> is a quick-to-learn arcade game built with Python and Pygame. Move your cannon along the ground and fire cannonballs at three targets that bounce across the screen. Every hit adds 10 points and sends that target to a new position. Reach 100 points to win.</p>
+							<p class="intro"><strong>Cannon Shooter</strong> is a quick-to-learn arcade challenge. Move your cannon along the ground and fire at three targets that bounce across the screen. Every hit adds 10 points and sends that target to a new position. Reach 100 points to win.</p>
 							<div class="stat-grid" aria-label="Game facts">
 								<div class="stat-card"><strong>3</strong><span>moving targets</span></div>
 								<div class="stat-card"><strong>+10</strong><span>points per hit</span></div>
@@ -463,11 +466,10 @@
 						<section id="launch">
 							<h3 class="major">Ready to play?</h3>
 							<div class="launch-panel">
-								<p>Install Python 3.11, then install Pygame from a terminal:</p>
-								<p><code>py -3.11 -m pip install pygame</code></p>
-								<p>Save the game script and launch it with:</p>
-								<p><code>py -3.11 "version 2 game advanced programming.py"</code></p>
-								<p>The game opens in an 800 × 600 window. Use the arrow keys to move and the space bar to shoot.</p>
+								<p>The game runs directly in your browser—no installation required.</p>
+								<p>Use the left and right arrow keys to move and Space to fire. On touch screens, use the on-screen controls on the game page.</p>
+								<p>Each hit earns 10 points. Reach 100 points to win, then press R to start another round.</p>
+								<p><a href="index.html#game" class="button primary">Play Cannon Shooter</a></p>
 							</div>
 						</section>
 					</div>
@@ -476,8 +478,8 @@
 
 			<footer id="footer">
 				<div class="inner">
-					<h2 class="major">Made with Python + Pygame</h2>
-					<p>A small arcade project about movement, timing, and getting that next hit.</p>
+					<h2 class="major">Cannon Shooter</h2>
+					<p>A small arcade challenge about movement, timing, and getting that next hit.</p>
 					<ul class="copyright">
 						<li>&copy; Cannon Shooter</li>
 						<li>Built for the love of making games</li>

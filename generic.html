@@ -6,20 +6,21 @@
 -->
 <html>
 	<head>
-		<title>Generic - Solid State by HTML5 UP</title>
+		<title>About Cannon Shooter</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/game.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
-	<body class="is-preload">
+	<body class="is-preload game-theme game-about">
 
 		<!-- Page Wrapper -->
 			<div id="page-wrapper">
 
 				<!-- Header -->
 					<header id="header">
-						<h1><a href="index.html">Solid State</a></h1>
+						<h1><a href="index.html">CANNON / RANGE</a></h1>
 						<nav>
 							<a href="#menu">Menu</a>
 						</nav>
@@ -31,10 +32,8 @@
 							<h2>Menu</h2>
 							<ul class="links">
 								<li><a href="index.html">Home</a></li>
-								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
-								<li><a href="#">Log In</a></li>
-								<li><a href="#">Sign Up</a></li>
+								<li><a href="elements.html">How to play</a></li>
+								<li><a href="generic.html">About the game</a></li>
 							</ul>
 							<a href="#" class="close">Close</a>
 						</div>
@@ -44,38 +43,63 @@
 					<section id="wrapper">
 						<header>
 							<div class="inner">
-								<h2>Generic</h2>
-								<p>Phasellus non pulvinar erat. Fusce tincidunt nisl eget ipsum.</p>
+								<p class="eyebrow">Behind the game</p>
+								<h2>About Cannon Shooter</h2>
+								<p>A quick arcade challenge built around movement, timing, and accurate shots.</p>
+								<div class="arena" role="img" aria-label="Illustration of the game: three red targets above a cannon on a grassy field">
+									<span class="arena-score">SCORE &nbsp; 00</span>
+									<span class="target target-one"></span>
+									<span class="target target-two"></span>
+									<span class="target target-three"></span>
+									<span class="cannon"></span>
+									<p class="playfield-caption">Ready, aim, fire</p>
+								</div>
+								<p><a href="index.html#game" class="button primary">Play the browser game</a></p>
 							</div>
 						</header>
 
 						<!-- Content -->
 							<div class="wrapper">
-								<div class="inner">
-
-									<h3 class="major">Lorem ipsum dolor</h3>
-									<p>Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien.</p>
-
-									<p>Vestibulum ultrices risus velit, sit amet blandit massa auctor sit amet. Sed eu lectus sem. Phasellus in odio at ipsum porttitor mollis id vel diam. Praesent sit amet posuere risus, eu faucibus lectus. Vivamus ex ligula, tempus pulvinar ipsum in, auctor porta quam. Proin nec commodo, vel scelerisque nisi scelerisque. Suspendisse id quam vel tortor tincidunt suscipit. Nullam auctor orci eu dolor consectetur, interdum ullamcorper ante tincidunt. Mauris felis nec felis elementum varius.</p>
-
-									<h3 class="major">Vitae phasellus</h3>
-									<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
-
-									<section class="features">
-										<article>
-											<a href="#" class="image"><img src="images/pic04.jpg" alt="" /></a>
-											<h3 class="major">Sed feugiat lorem</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic05.jpg" alt="" /></a>
-											<h3 class="major">Nisl placerat</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
+								<div class="inner game-content">
+									<section id="overview">
+										<h3 class="major">The challenge</h3>
+										<p class="intro"><strong>Cannon Shooter</strong> is a quick arcade game about movement, timing, and accuracy. Move your cannon along the ground and fire at three targets that bounce across the playfield. A hit earns 10 points and sends the target to a new position. Reach 100 points to win.</p>
+										<div class="stat-grid" aria-label="Game facts">
+											<div class="stat-card"><strong>3</strong><span>moving targets</span></div>
+											<div class="stat-card"><strong>+10</strong><span>points per hit</span></div>
+											<div class="stat-card"><strong>100</strong><span>points to win</span></div>
+											<div class="stat-card"><strong>60</strong><span>frames per second</span></div>
+										</div>
 									</section>
 
+									<section>
+										<h3 class="major">Made for quick rounds</h3>
+										<div class="feature-grid">
+											<article class="feature-card">
+												<span class="icon solid fa-bullseye" aria-hidden="true"></span>
+												<h4>Track the targets</h4>
+												<p>Three targets move side to side. Watch their path and lead your shots.</p>
+											</article>
+											<article class="feature-card">
+												<span class="icon solid fa-crosshairs" aria-hidden="true"></span>
+												<h4>Time each shot</h4>
+												<p>Cannonballs travel straight up. Fire when a target crosses your line.</p>
+											</article>
+											<article class="feature-card">
+												<span class="icon solid fa-trophy" aria-hidden="true"></span>
+												<h4>Chase the win</h4>
+												<p>Build your score in 10-point steps and reach 100 to win the round.</p>
+											</article>
+										</div>
+									</section>
+
+									<section>
+										<h3 class="major">Play in your browser</h3>
+										<div class="launch-panel about-callout">
+											<p>No downloads are needed. Use the arrow keys to move and Space to fire, or use the on-screen controls on the game page.</p>
+											<p><a href="index.html#game" class="button primary">Play Cannon Shooter</a> <a href="elements.html#how-to-play" class="button">View controls</a></p>
+										</div>
+									</section>
 								</div>
 							</div>
 
@@ -84,41 +108,15 @@
 				<!-- Footer -->
 					<section id="footer">
 						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="email" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="4"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-							<ul class="contact">
-								<li class="icon solid fa-home">
-									Untitled Inc<br />
-									1234 Somewhere Road Suite #2894<br />
-									Nashville, TN 00000-0000
-								</li>
-								<li class="icon solid fa-phone">(000) 000-0000</li>
-								<li class="icon solid fa-envelope"><a href="#">information@untitled.tld</a></li>
-								<li class="icon brands fa-twitter"><a href="#">twitter.com/untitled-tld</a></li>
-								<li class="icon brands fa-facebook-f"><a href="#">facebook.com/untitled-tld</a></li>
-								<li class="icon brands fa-instagram"><a href="#">instagram.com/untitled-tld</a></li>
+							<h2 class="major">Ready for a round?</h2>
+							<p>Head to the game page, line up your shots, and see how quickly you can reach 100 points.</p>
+							<ul class="actions">
+								<li><a href="index.html#game" class="button primary">Play the game</a></li>
+								<li><a href="elements.html" class="button">How to play</a></li>
 							</ul>
 							<ul class="copyright">
-								<li>&copy; Untitled Inc. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+								<li>&copy; Cannon Shooter</li>
+								<li>Design based on Solid State by HTML5 UP</li>
 							</ul>
 						</div>
 					</section>

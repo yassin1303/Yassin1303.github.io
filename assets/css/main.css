@@ -3119,6 +3119,20 @@ input, select, textarea {
 				padding: 0 1em;
 			}
 
+				#header nav a.project-switch {
+					border-radius: 5px;
+					box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+					margin-right: 0.5em;
+				}
+
+					#header nav a.project-switch .project-switch-compact {
+						display: none;
+					}
+
+					#header nav a.project-switch:hover {
+						background-color: rgba(255, 255, 255, 0.05);
+					}
+
 				#header nav a:before {
 					float: right;
 					margin-left: 0.75em;
@@ -3203,6 +3217,12 @@ input, select, textarea {
 
 		@media screen and (max-width: 480px) {
 
+			#header nav a.project-switch {
+				font-size: 0.72em;
+				letter-spacing: 0.02em;
+				padding: 0 0.55em;
+			}
+
 			#header nav a[href="#menu"] {
 				width: 4em;
 				white-space: nowrap;
@@ -3220,6 +3240,28 @@ input, select, textarea {
 					margin-left: 0;
 					padding-right: 1.25em;
 				}
+
+		}
+
+		@media screen and (max-width: 360px) {
+
+				#header h1 {
+					font-size: 0.72em;
+				}
+
+				#header nav a.project-switch {
+					font-size: 0.65em;
+					letter-spacing: 0;
+					padding: 0 0.4em;
+				}
+
+					#header nav a.project-switch .project-switch-full {
+						display: none;
+					}
+
+					#header nav a.project-switch .project-switch-compact {
+						display: inline;
+					}
 
 		}
 

@@ -1,0 +1,214 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Horology Works | Watch Production Line</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Explore the Horology Works analog watch production-line simulation, MES work orders, and Grafana monitoring dashboards." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/production-line.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload production-page">
+		<div id="page-wrapper">
+			<header id="header">
+				<h1><a href="production-line.html">HOROLOGY / WORKS</a></h1>
+				<nav><a href="#menu">Menu</a></nav>
+			</header>
+
+			<nav id="menu">
+				<div class="inner">
+					<h2>Explore</h2>
+					<ul class="links">
+						<li><a href="production-line.html">Watch production line</a></li>
+						<li><a href="index.html">Cannon Shooter</a></li>
+						<li><a href="elements.html">Game guide</a></li>
+						<li><a href="generic.html">About Cannon Shooter</a></li>
+						<li><a href="https://github.com/yassin1303/Watch-production-line/tree/MES">MES source code</a></li>
+						<li><a href="https://github.com/yassin1303/Watch-production-line/tree/e10">E10 monitoring source</a></li>
+					</ul>
+					<a href="#" class="close">Close</a>
+				</div>
+			</nav>
+
+			<main class="pl-main">
+				<section class="pl-hero">
+					<div class="pl-hero-inner">
+						<div class="pl-hero-copy">
+							<p class="pl-eyebrow">Horology Works <span> / </span> Production systems</p>
+							<h2>Precision in<br /><em>every tick.</em></h2>
+							<p class="pl-lead">A watch-production simulation that follows six components from fabrication through calibration, quality control, packaging, and shipment.</p>
+							<div class="pl-actions">
+								<a class="pl-button pl-button-primary" href="#process">Explore the line</a>
+								<a class="pl-button" href="#monitoring">View live-monitoring demo</a>
+							</div>
+							<div class="pl-hero-facts" aria-label="Project highlights">
+								<div><strong>06</strong><span>watch components</span></div>
+								<div><strong>3x</strong><span>adjustable line speed</span></div>
+								<div><strong>08</strong><span>monitoring metrics</span></div>
+							</div>
+						</div>
+						<figure class="pl-demo">
+							<img src="images/production-line/watch-production-line.gif" alt="Animated overview of watch parts moving through the production line to assembly, calibration, inspection, and boxing" />
+							<figcaption><span class="pl-live-dot"></span> Production flow preview <span>Animated simulation</span></figcaption>
+						</figure>
+					</div>
+				</section>
+
+				<section class="pl-section" id="overview">
+					<div class="pl-section-heading">
+						<p class="pl-eyebrow">01 / The project</p>
+						<h2>From loose parts to a finished watch</h2>
+						<p>The Python simulation models an analog-watch line. Operator and MES interfaces expose the process, production orders, rejects, yield, and component traceability.</p>
+					</div>
+					<div class="pl-overview-grid">
+						<article class="pl-overview-card pl-overview-card-wide">
+							<span class="pl-card-index">01</span>
+							<h3>Simulate the factory</h3>
+							<p>Component makers feed inspection and inventory bins. A watch is assembled, tested for timekeeping, inspected again, packaged, and shipped only after passing quality checks.</p>
+						</article>
+						<article class="pl-overview-card">
+							<span class="pl-card-index">02</span>
+							<h3>Control the line</h3>
+							<p>Start or stop production from the operator HMI. Adjust active line speed from standard up to 3x and review inspection notes.</p>
+						</article>
+						<article class="pl-overview-card">
+							<span class="pl-card-index">03</span>
+							<h3>Track each order</h3>
+							<p>The MES queues work orders, tracks targets and yield, records rejects, and keeps component genealogy for produced watches.</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="pl-section pl-section-inset" id="process">
+					<div class="pl-section-heading">
+						<p class="pl-eyebrow">02 / Production flow</p>
+						<h2>One line. Six components. Quality at every stage.</h2>
+						<p>Each component is made and checked before it is assembled into a watch. A watch then passes calibration and final inspection before it is boxed.</p>
+					</div>
+					<ol class="pl-flow">
+						<li><span>01</span><strong>Make components</strong><small>Case, dial, movement, hands, crystal, strap</small></li>
+						<li><span>02</span><strong>Component QC</strong><small>Reject defective parts before assembly</small></li>
+						<li><span>03</span><strong>Assembly</strong><small>Build a watch from accepted components</small></li>
+						<li><span>04</span><strong>Timekeeping</strong><small>Calibrate the movement to tolerance</small></li>
+						<li><span>05</span><strong>Final inspection</strong><small>Check completeness and overall quality</small></li>
+						<li><span>06</span><strong>Box &amp; ship</strong><small>Package passing watches and record output</small></li>
+					</ol>
+					<div class="pl-parts">
+						<h3>Configurable component variants</h3>
+						<ul>
+							<li><strong>Case</strong><span>Stainless steel / Titanium / Gold-plated</span></li>
+							<li><strong>Dial</strong><span>Classic ivory / Midnight blue / Skeleton</span></li>
+							<li><strong>Movement</strong><span>Quartz / Automatic / Chronometer</span></li>
+							<li><strong>Hands</strong><span>Classic / Luminous / Polished</span></li>
+							<li><strong>Crystal</strong><span>Mineral / Sapphire</span></li>
+							<li><strong>Strap</strong><span>Leather / Steel bracelet / Rubber</span></li>
+						</ul>
+					</div>
+				</section>
+
+				<section class="pl-section" id="mes">
+					<div class="pl-section-heading">
+						<p class="pl-eyebrow">03 / Manufacturing execution</p>
+						<h2>Work orders with a traceable history</h2>
+						<p>The MES edition adds configurable batches and production records on top of the simulation.</p>
+					</div>
+					<div class="pl-mes-grid">
+						<div class="pl-recipe-list">
+							<h3>Included recipes</h3>
+							<article><span>01</span><div><strong>Classic Dress Watch</strong><small>Default batch: 10 / stainless case / ivory dial / quartz / classic hands / mineral crystal / leather</small></div></article>
+							<article><span>02</span><div><strong>Sport Chronometer</strong><small>Default batch: 10 / titanium case / blue dial / chronometer / luminous hands / sapphire / rubber</small></div></article>
+							<article><span>03</span><div><strong>Gold Automatic</strong><small>Default batch: 10 / gold-plated case / ivory dial / automatic / polished hands / sapphire / leather</small></div></article>
+						</div>
+						<div class="pl-mes-details">
+							<h3>MES capabilities</h3>
+							<ul class="pl-check-list">
+								<li>Queue named work orders with configurable quantities and component variants.</li>
+								<li>Save and reuse watch recipes; orders run in sequence and advance when targets are met.</li>
+								<li>Track produced and rejected counts, status, and yield for each order.</li>
+								<li>Simulate defects at component, assembly, and calibration stages and record rejection reasons.</li>
+								<li>Record genealogy for each watch: component variant, machine, timestamp, and work order.</li>
+								<li>Download CSV reports with order totals, rejection details, and component genealogy.</li>
+							</ul>
+						</div>
+					</div>
+					<div class="pl-callout">
+						<div><span class="pl-eyebrow">Operator HMI</span><p>START PRODUCTION / STOP LINE / adjustable speed / inspection notes</p></div>
+						<a class="pl-text-link" href="https://github.com/yassin1303/Watch-production-line/tree/MES">View the MES branch <span aria-hidden="true">&rarr;</span></a>
+					</div>
+				</section>
+
+				<section class="pl-section pl-section-inset" id="monitoring">
+					<div class="pl-section-heading">
+						<p class="pl-eyebrow">04 / E10 observability demo</p>
+						<h2>See the line through its metrics</h2>
+						<p>The E10 branch is a separate monitoring demonstration: its telemetry producer runs in Docker, stores samples in InfluxDB, and provisions a Grafana dashboard. These supplied captures are snapshots, not a live Grafana connection on this static site.</p>
+					</div>
+					<div class="pl-metric-strip" aria-label="Grafana dashboard metrics">
+						<span>Boxed watches</span><span>Rejected watches</span><span>First-pass yield</span><span>Production rate</span>
+						<span>Line speed</span><span>Timekeeping error</span><span>Calibration temperature</span><span>Production state</span>
+					</div>
+					<div class="pl-dashboard-grid">
+						<figure><img src="images/production-line/boxed-watches.png" alt="Grafana time series showing cumulative boxed watches increasing over time" loading="lazy" /><figcaption>Boxed watches <span>Cumulative good output</span></figcaption></figure>
+						<figure><img src="images/production-line/rejected-watches.png" alt="Grafana time series showing rejected watches increasing over time" loading="lazy" /><figcaption>Rejected watches <span>Quality losses over time</span></figcaption></figure>
+						<figure><img src="images/production-line/first-pass-yield.png" alt="Grafana chart of first-pass yield percentage over time" loading="lazy" /><figcaption>First-pass yield <span>Accepted on the first attempt</span></figcaption></figure>
+						<figure><img src="images/production-line/production-rate.png" alt="Grafana chart of watches produced per minute over time" loading="lazy" /><figcaption>Production rate <span>Watches per minute</span></figcaption></figure>
+						<figure><img src="images/production-line/line-speed.png" alt="Grafana chart of production-line speed multiplier over time" loading="lazy" /><figcaption>Line speed <span>Speed multiplier vs. standard</span></figcaption></figure>
+						<figure><img src="images/production-line/timekeeping-error.png" alt="Grafana chart of timekeeping error measured in milliseconds per day" loading="lazy" /><figcaption>Timekeeping error <span>Milliseconds per day</span></figcaption></figure>
+						<figure><img src="images/production-line/calibration-temperature.png" alt="Grafana chart of calibration-bench temperature in degrees Celsius" loading="lazy" /><figcaption>Calibration temperature <span>Bench temperature in C</span></figcaption></figure>
+						<figure><img src="images/production-line/production-state.png" alt="Grafana state chart showing productive, standby, and fault states" loading="lazy" /><figcaption>Production state <span>Productive / standby / fault</span></figcaption></figure>
+					</div>
+				</section>
+
+				<section class="pl-section" id="run">
+					<div class="pl-section-heading">
+						<p class="pl-eyebrow">05 / Run the project</p>
+						<h2>Explore the code and run it locally</h2>
+						<p>This GitHub Pages site is a static project showcase. The Python operator/MES interfaces and the Docker monitoring stack run from the source repository on your computer.</p>
+					</div>
+					<div class="pl-run-grid">
+						<article class="pl-run-card">
+							<span class="pl-run-label">Python simulation + MES</span>
+							<h3>Run the operator tools</h3>
+							<p>Clone the MES branch, install Python 3, then run one of these from the project folder:</p>
+							<pre><code>python hmi.py
+python mes_hmi.py
+python prod.py</code></pre>
+							<a class="pl-button pl-button-primary" href="https://github.com/yassin1303/Watch-production-line/tree/MES">Open MES source</a>
+						</article>
+						<article class="pl-run-card">
+							<span class="pl-run-label">Docker / InfluxDB / Grafana</span>
+							<h3>Start the E10 dashboard</h3>
+							<p>In the E10 branch, copy <code>.env.example</code> to <code>.env</code>, set unique values for all three local passwords/tokens, then start the services:</p>
+							<pre><code>cd e10
+Copy-Item .env.example .env
+docker compose up -d --build</code></pre>
+							<p>Open Grafana at <code>http://localhost:13000</code>. Configure the secrets locally and never commit your <code>.env</code> file.</p>
+							<a class="pl-button" href="https://github.com/yassin1303/Watch-production-line/tree/e10">Open E10 source</a>
+						</article>
+					</div>
+					<div class="pl-source-links">
+						<a href="https://github.com/yassin1303/Watch-production-line/tree/main">Core simulation: main branch <span aria-hidden="true">&rarr;</span></a>
+						<a href="https://github.com/yassin1303/Watch-production-line/tree/MES">MES work orders: MES branch <span aria-hidden="true">&rarr;</span></a>
+						<a href="https://github.com/yassin1303/Watch-production-line/tree/e10">Telemetry dashboard: E10 branch <span aria-hidden="true">&rarr;</span></a>
+					</div>
+				</section>
+			</main>
+
+			<footer class="pl-footer">
+				<div class="pl-footer-inner">
+					<div><p class="pl-eyebrow">Horology Works</p><p>Simulating precision, quality, and traceability from component to carton.</p></div>
+					<div class="pl-footer-links"><a href="index.html">Cannon Shooter</a><a href="#overview">Back to overview &uarr;</a></div>
+					<p class="pl-copyright">&copy; Horology Works <span> / </span> Production line project</p>
+				</div>
+			</footer>
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
